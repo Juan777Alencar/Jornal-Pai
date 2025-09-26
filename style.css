@@ -1,0 +1,185 @@
+/*
+ * RESET BÁSICO E CONFIGURAÇÃO GERAL
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Merriweather é uma fonte serifada, clássica para textos de jornal/leitura */
+    font-family: 'Merriweather', serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f8f8; /* Fundo levemente cinza */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px; /* Limita a largura para melhor leitura em telas grandes */
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff; /* Fundo branco para a área do conteúdo */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra suave para destacar a "folha" */
+}
+
+/*
+ * CABEÇALHO (HEADER) - O nome do Jornal
+ */
+.jornal-header {
+    background-color: #1a1a1a; /* Preto forte, clássico de jornais */
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 5px solid #cc0000; /* Linha vermelha de destaque */
+}
+
+.jornal-header h1 {
+    /* Montserrat é uma fonte mais robusta e moderna para o título principal */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3em;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+}
+
+.jornal-header .data {
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+/*
+ * DESTAQUE DA MATÉRIA (TITULO, SUBTITULO)
+ */
+.destaque {
+    padding: 20px 0;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.titulo-principal {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5em;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    font-size: 1.2em;
+    color: #555;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.informacoes-materia {
+    margin-bottom: 30px;
+    font-size: 0.9em;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 10px;
+}
+
+/*
+ * CORPO DA MATÉRIA - O layout em Colunas
+ */
+.corpo-materia {
+    /* Cria o layout de colunas */
+    display: flex;
+    gap: 30px; /* Espaço entre as colunas */
+    flex-wrap: wrap; /* Permite que as colunas quebrem em telas menores */
+}
+
+.coluna {
+    /* Define que cada coluna vai ocupar uma fração do espaço, permitindo 3 colunas */
+    flex: 1 1 300px;
+    padding-right: 15px;
+    border-right: 1px solid #eee; /* Linha divisória suave entre colunas */
+}
+
+/* Remove a linha divisória da última coluna */
+.coluna:last-child {
+    border-right: none;
+}
+
+.manchete {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5em;
+    color: #cc0000; /* Cor de destaque (vermelho) para títulos das seções */
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-left: 5px solid #cc0000;
+    padding-left: 10px;
+    line-height: 1.2;
+}
+
+.coluna p {
+    font-size: 1em;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/*
+ * RODAPÉ (FOOTER)
+ */
+.jornal-footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+    font-size: 0.8em;
+    margin-top: 30px;
+}
+
+/*
+ * RESPONSIVIDADE (Para telas menores/celulares)
+ */
+@media (max-width: 900px) {
+    .jornal-header h1 {
+        font-size: 2em;
+        letter-spacing: 3px;
+    }
+
+    .corpo-materia {
+        /* Muda para 2 colunas em telas menores */
+        gap: 20px;
+    }
+
+    .coluna {
+        /* Duas colunas em telas médias */
+        flex: 1 1 45%; 
+        border-right: none; /* Remove a linha divisória para não confundir */
+        border-bottom: 1px solid #eee; /* Adiciona uma linha inferior para separar */
+        padding-bottom: 20px;
+    }
+
+    .coluna:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+
+    .titulo-principal {
+        font-size: 1.8em;
+    }
+
+    .subtitulo {
+        font-size: 1em;
+    }
+
+    .corpo-materia {
+        /* Em telas de celular, fica em coluna única */
+        display: block;
+    }
+
+    .coluna {
+        flex: 1 1 100%;
+        border-bottom: 1px solid #eee;
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
